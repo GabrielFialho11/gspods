@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GS Pods — Catálogo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #08090c;
+    --surface: #111318;
+    --surface2: #181b22;
+    --border: #1f2330;
+    --accent: #7c3aed;
+    --accent2: #a855f7;
+    --glow: rgba(124,58,237,0.18);
+    --text: #f0f2f8;
+    --muted: #6b7280;
+    --green: #22c55e;
+    --red: #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    padding: 32px 20px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header-glow {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 320px; height: 120px;
+    background: radial-gradient(ellipse at top, rgba(124,58,237,0.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  header h1 span {
+    background: linear-gradient(90deg, #a855f7, #7c3aed, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .promo-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(124,58,237,0.12);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c084fc;
+    margin-top: 14px;
+  }
+
+  .updated-at {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  /* LOADING */
+  .loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ERRO */
+  .error-box {
+    max-width: 400px;
+    margin: 40px auto;
+    background: rgba(239,68,68,0.08);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #fca5a5;
+    display: none;
+  }
+
+  /* CATÁLOGO */
+  .catalogo {
+    padding: 0 16px 48px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .modelo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .modelo-card:hover {
+    border-color: rgba(124,58,237,0.4);
+  }
+
+  .modelo-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .modelo-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .modelo-nome {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #fff;
+  }
+
+  .puffs-badge {
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.25);
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .precos {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .preco-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .preco-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .preco-valor {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .preco-valor.atacado { color: #a855f7; }
+  .preco-valor.varejo { color: #e2e8f0; font-size: 15px; font-weight: 600; }
+
+  .divider-preco {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+    margin: 2px 0;
+  }
+
+  /* SABORES */
+  .sabores-list {
+    padding: 12px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sabor-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 10px;
+    transition: background 0.15s;
+  }
+
+  .sabor-row:hover { background: var(--surface2); }
+
+  .sabor-nome {
+    font-size: 14px;
+    font-weight: 500;
+    color: #d1d5db;
+    flex: 1;
+  }
+
+  .qtd-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    min-width: 32px;
+    text-align: center;
+  }
+
+  .qtd-badge.disponivel {
+    background: rgba(34,197,94,0.12);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.2);
+  }
+
+  .qtd-badge.ultimo {
+    background: rgba(234,179,8,0.12);
+    color: #facc15;
+    border: 1px solid rgba(234,179,8,0.2);
+  }
+
+  /* CONTATO */
+  .contato {
+    max-width: 600px;
+    margin: 0 auto 32px;
+    padding: 0 16px;
+  }
+
+  .contato a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #25d366;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .contato a:hover { background: #20bc5a; }
+  .contato a:active { transform: scale(0.98); }
+
+  .contato-icon {
+    font-size: 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-glow"></div>
+  <div class="logo-badge">⚡ GS Pods</div>
+  <h1>Catálogo <span>Atualizado</span></h1>
+  <div class="promo-strip">
+    🚨 Promoção atacado — acima de 3 peças
+  </div>
+  <div class="updated-at" id="updatedAt">Carregando...</div>
+</header>
+
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+  Buscando produtos disponíveis...
+</div>
+
+<div class="error-box" id="errorBox">
+  ⚠️ Não foi possível carregar o catálogo.<br>Tente novamente em instantes.
+</div>
+
+<div class="catalogo" id="catalogo" style="display:none"></div>
+
+<div class="contato" id="contato" style="display:none">
+  <a href="https://wa.me/5533987285249" target="_blank">
+    <span class="contato-icon">💬</span>
+    Falar com vendedor no WhatsApp
+  </a>
+</div>
+
+<footer>Estoque atualizado em tempo real · GS Pods</footer>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxRD6di7lnNtaSGkQ58DBlGPnw6JfvaFUSM04yOPMooOpOXF_qAhW0jamSvJVDGWsFb/exec';
+
+  async function carregarCatalogo() {
+    try {
+      const res = await fetch(API_URL);
+      if (!res.ok) throw new Error('Fetch failed');
+      const rows = await res.json();
+
+      if (!rows || rows.length === 0) throw new Error('Sem dados');
+
+      // Processa os dados
+      const produtos = rows.map(r => ({
+        modelo:        r['modelo'] || '',
+        puffs:         r['puffs'] || '',
+        precoAtacado:  r['preco_atacado'] || '',
+        precoVarejo:   r['preco_varejo'] || '',
+        sabor:         r['sabor'] || '',
+        quantidade:    Number(r['quantidade']) || 0,
+      })).filter(p => p.modelo && p.sabor && p.quantidade > 0);
+
+      // Agrupa por modelo
+      const modelos = {};
+      produtos.forEach(p => {
+        if (!modelos[p.modelo]) {
+          modelos[p.modelo] = {
+            nome: p.modelo,
+            puffs: p.puffs,
+            precoAtacado: p.precoAtacado,
+            precoVarejo: p.precoVarejo,
+            sabores: []
+          };
+        }
+        modelos[p.modelo].sabores.push({ sabor: p.sabor, quantidade: p.quantidade });
+      });
+
+      renderCatalogo(modelos);
+
+    } catch (e) {
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('errorBox').style.display = 'block';
+      console.error(e);
+    }
+  }
+
+  function formatPuffs(n) {
+    if (!n) return '';
+    return Number(n).toLocaleString('pt-BR') + ' puffs';
+  }
+
+  function renderCatalogo(modelos) {
+    document.getElementById('loading').style.display = 'none';
+
+    const agora = new Date();
+    document.getElementById('updatedAt').textContent =
+      `Atualizado em ${agora.toLocaleDateString('pt-BR')} às ${agora.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'})}`;
+
+    const cat = document.getElementById('catalogo');
+    cat.innerHTML = '';
+
+    Object.values(modelos).forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'modelo-card';
+
+      const saboresHTML = m.sabores.map(s => {
+        const qtdClass = s.quantidade === 1 ? 'ultimo' : 'disponivel';
+        const qtdLabel = s.quantidade === 1 ? '⚠ último' : `${s.quantidade} un`;
+        return `
+          <div class="sabor-row">
+            <span class="sabor-nome">${s.sabor}</span>
+            <span class="qtd-badge ${qtdClass}">${qtdLabel}</span>
+          </div>`;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="modelo-header">
+          <div class="modelo-top">
+            <span class="modelo-nome">${m.nome}</span>
+            <span class="puffs-badge">${formatPuffs(m.puffs)}</span>
+          </div>
+          <div class="precos">
+            <div class="preco-item">
+              <span class="preco-label">Atacado</span>
+              <span class="preco-valor atacado">R$${Number(m.precoAtacado).toFixed(2).replace('.',',')}</span>
+            </div>
+            <div class="divider-preco"></div>
+            <div class="preco-item">
+              <span class="preco-label">Varejo</span>
+              <span class="preco-valor varejo">R$${Number(m.precoVarejo).toFixed(2).replace('.',',')}</span>
+            </div>
+          </div>
+        </div>
+        <div class="sabores-list">${saboresHTML}</div>
+      `;
+
+      cat.appendChild(card);
+    });
+
+    document.getElementById('catalogo').style.display = 'block';
+    document.getElementById('contato').style.display = 'block';
+  }
+
+  carregarCatalogo();
+</script>
+</body>
+</html>
